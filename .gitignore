@@ -4,4 +4,4 @@ data/
 .venv/
 venv/
 .env
-
+LOCAL_NOTES.md

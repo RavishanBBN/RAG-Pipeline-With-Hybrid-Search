@@ -54,61 +54,6 @@ Query side:
 6. Generate answer with citations.
 7. Store feedback and trace data.
 
-## Step-by-step build plan
-
-1. Define supported document types.
-   Decision: start with PDF, TXT, and Markdown because they cover common use cases without making extraction too complex.
-
-2. Build chunking.
-   Decision: use paragraph-aware chunking because random fixed-size chunks can break meaning.
-
-3. Add metadata.
-   Decision: store source file, page, section, created date, and access level so answers can cite sources and respect permissions.
-
-4. Build vector search.
-   Decision: semantic search helps with questions that do not use the same words as the document.
-
-5. Build keyword search.
-   Decision: exact search is critical for product names, error codes, policy numbers, and technical terms.
-
-6. Merge results.
-   Decision: hybrid search is better than choosing only one retrieval method.
-
-7. Add reranking.
-   Decision: reranking improves final context quality before sending anything to the LLM.
-
-8. Generate cited answers.
-   Decision: citations make answers easier to trust and verify.
-
-9. Add feedback.
-   Decision: feedback creates training data for future evals and improvements.
-
-## Important decisions and why
-
-- RAG instead of fine-tuning: documents change often; RAG can update knowledge without retraining.
-- Hybrid search: balances exact matching and semantic matching.
-- Citations required: reduces blind trust in generated text.
-- Chunk metadata: enables traceability and permissions.
-- Reranking after retrieval: improves answer quality without searching the whole corpus with expensive methods.
-
-## Demo flow
-
-1. Upload a few documents.
-2. Show chunks and indexed sources.
-3. Ask a question with an exact term.
-4. Ask a question phrased differently from the document.
-5. Show cited answer.
-6. Show source snippets used by the model.
-
-## Success metrics
-
-- Retrieval precision.
-- Answer correctness.
-- Citation accuracy.
-- Lower hallucination rate.
-- User feedback score.
-- Time saved compared with manual search.
-
 ## Current MVP implementation
 
 This folder now contains a runnable standard-library Python MVP:
